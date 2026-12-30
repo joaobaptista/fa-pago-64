@@ -2,6 +2,8 @@
 
 Simulador satírico de criadora de conteúdo, em 3D low-poly, para jogar no navegador. São 30 dias para equilibrar dinheiro, fãs, energia e saúde mental.
 
+Jogar: https://joaobaptista.github.io/fa-pago-64/
+
 Todo o jogo está em `index.html`, sem etapa de build. Usa three.js por CDN e um ranking no Supabase.
 
 ## Rodar no computador
