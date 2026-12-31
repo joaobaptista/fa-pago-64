@@ -21,6 +21,6 @@ Depois abra http://localhost:8000.
 
 ## Ranking
 
-O esquema está em `supabase/ranking.sql`. O navegador só lê as colunas públicas e só grava pela função `enviar_pontuacao`, que valida os números e calcula os pontos no servidor. Como a partida roda no navegador, ainda é possível enviar um resultado inventado dentro dos limites aceitos.
+O esquema está em `supabase/ranking.sql` e `supabase/desafio_semanal.sql`, nessa ordem. O navegador só lê as colunas públicas e só grava pela função `enviar_pontuacao`, que valida os números e calcula os pontos no servidor. Como a partida roda no navegador, ainda é possível enviar um resultado inventado dentro dos limites aceitos.
 
-Para apagar um registro, use a tabela `ranking` no painel do Supabase.
+Para apagar um registro, use as tabelas `ranking` e `ranking_semana` no painel do Supabase.

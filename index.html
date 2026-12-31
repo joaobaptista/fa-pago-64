@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fã Pago 64</title>
-<meta name="description" content="Simulador satírico de criadora de conteúdo em 3D low-poly. Crie sua personagem, equilibre dinheiro, fãs e saúde mental por 30 dias e entre no ranking.">
+<meta name="description" content="Simulador satírico de criadora de conteúdo em 3D low-poly. Crie sua personagem, equilibre dinheiro, fãs e saúde mental por 30 dias, encare o desafio da semana e entre no ranking.">
 <meta property="og:title" content="Fã Pago 64">
 <meta property="og:description" content="69 fãs, R$ 420 e um aluguel para pagar. Você sobrevive 30 dias?">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--pink);bord
 .crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0a042033 2px 4px);box-shadow:inset 0 0 70px #0a0420bb}
 #menu{position:absolute;inset:0;z-index:2;padding:clamp(20px,5vh,56px) clamp(18px,5vw,64px) 20px;display:flex;flex-direction:column;align-items:flex-start;overflow-y:auto}
 h1{font:400 clamp(44px,11vw,92px)/.92 "Alfa Slab One",Rockwell,serif;color:var(--ink);text-shadow:0 4px 0 #b02a83,0 8px 0 var(--deep)}
-#menu nav{display:grid;gap:4px;margin-top:clamp(18px,4vh,40px)}
+#menu nav{display:grid;margin-top:clamp(12px,3vh,36px)}
 #menu nav button{background:none;border:0;box-shadow:none;text-align:left;font:400 clamp(21px,5.4vw,32px)/1 "Alfa Slab One",serif;text-shadow:0 3px 0 var(--deep);padding:8px 4px}
 #menu nav button:hover:not(:disabled),#menu nav button:focus-visible{color:var(--pink)}
 #tip{margin-top:auto;max-width:min(300px,54%);background:#120a30e0;border:2px solid var(--green);padding:10px 12px;border-radius:4px}
@@ -63,6 +63,7 @@ h1{font:400 clamp(44px,11vw,92px)/.92 "Alfa Slab One",Rockwell,serif;color:var(-
     <nav>
       <button id="m-new">Nova carreira</button>
       <button id="m-load">Continuar</button>
+      <button id="m-week">Desafio da semana</button>
       <button id="m-rank">Ranking</button>
       <button id="m-ach">Conquistas</button>
       <button id="m-opt">Opções</button>
@@ -74,8 +75,8 @@ h1{font:400 clamp(44px,11vw,92px)/.92 "Alfa Slab One",Rockwell,serif;color:var(-
 </div>
 <style>
 #panel{background:var(--bg);border-top:3px solid var(--pink);display:grid;grid-template-rows:auto minmax(0,1fr)}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px;background:var(--deep)}
-#tabs button{padding:6px 2px;font-size:17px}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:var(--deep)}
+#tabs button{padding:6px 0;font-size:16px}
 #body{overflow-y:auto;padding:12px 12px 28px;display:grid;gap:10px;align-content:start}
 .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px}
 .act{display:grid;grid-template-columns:26px 1fr;gap:2px 9px;text-align:left;align-items:center;padding:9px 10px;align-content:center}
@@ -87,6 +88,17 @@ h1{font:400 clamp(44px,11vw,92px)/.92 "Alfa Slab One",Rockwell,serif;color:var(-
 .pips{letter-spacing:3px;color:var(--gold)}
 input[type=range]{width:100%;height:44px;accent-color:var(--pink)}
 .soft{color:var(--soft)}
+.meter{height:10px;background:#ffffff26;margin:5px 0}.meter u{display:block;height:100%}
+.hot{border:2px solid var(--gold);border-radius:4px;padding:8px 11px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#track{position:relative;height:54px;background:var(--pane);border:2px solid var(--line);border-radius:4px;overflow:hidden;touch-action:none}
+#track u{position:absolute;top:0;bottom:0;background:#6be35a55}#track u+u{background:var(--green)}
+#track i{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--ink);box-shadow:0 0 0 2px var(--deep)}
+#shoot{min-height:64px;font-size:26px}
+#chat{height:190px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:var(--pane);border:2px solid var(--line);border-radius:4px;padding:9px}
+#chat p b{color:var(--blue)}#chat p.old{opacity:.5}#chat p.now{background:var(--deep);border:2px solid var(--pink);border-radius:4px;padding:6px 8px;font-size:23px}
+#ltime{height:8px;background:#ffffff26}#ltime u{display:block;height:100%;background:var(--pink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.three button{padding:8px 0;min-height:54px;font-size:16px}
+#card{width:100%;max-width:300px;margin:auto;display:block;border-radius:4px}
 dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:var(--deep);color:var(--ink);border:3px solid var(--pink);border-radius:6px;padding:18px}
 dialog::backdrop{background:#0a0420b8}
 #dlg>div{display:grid;gap:12px}
@@ -122,7 +134,7 @@ table{width:100%;border-collapse:collapse}td{padding:4px 0;border-bottom:1px das
 const $=i=>document.getElementById(i),R=Math.random,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[R()*a.length|0];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const brl=n=>(n<0?'−':'')+'R$\u00a0'+Math.abs(Math.round(n)).toLocaleString('pt-BR');
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('fp64-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('fp64-'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('fp64-'+k)}catch{}}};
+const mem={},store={get(k,d){try{return JSON.parse(localStorage.getItem('fp64-'+k)??mem[k]??null)??d}catch{return mem[k]?JSON.parse(mem[k]):d}},set(k,v){mem[k]=JSON.stringify(v);try{localStorage.setItem('fp64-'+k,mem[k])}catch{}},del(k){delete mem[k];try{localStorage.removeItem('fp64-'+k)}catch{}}};
 
 /* ---------- dados do jogo ---------- */
 const SKIN=['#f6cfae','#e5ab7d','#c68452','#96592f','#5e3620'],HAIR=['#e8a53c','#2a1a1a','#7a3f1d','#c9402f','#ff6fb8','#58b6ff','#e9e4f2'],EYES=['#3f8cff','#4a2b16','#2f9a4a','#8a4ad0'];
@@ -136,34 +148,55 @@ const NICHES={
  pes:['Fotos de pés','Pedidos personalizados pagam 50% mais.']};
 const TIPS=['Cobrar pouco atrai fãs. Cobrar muito atrai boletos pagos.','Terapia custa caro. Não fazer custa mais.','Aluguel vence a cada 7 dias. O proprietário não aceita exposição.','Se passar um dia sem postar, os fãs somem.','Bloquear gente chata é uma habilidade, não uma falha.','A plataforma fica com 20%. O imposto fica com o resto do seu humor.','Comprar o gato melhora tudo. Isso é ciência.'];
 const SK={foto:'Imagem',papo:'Carisma',edicao:'Marketing'};
+const TH={cosplay:'Cosplay',cozinha:'Culinária',gato:'Gatos',treino:'Treino',jogos:'Jogos',retro:'Anos 90',rotina:'Rotina sem filtro',unbox:'Unboxing',asmr:'ASMR',pes:'Pés'};
+const TRENDS=['cosplay','cozinha','gato','treino','jogos','retro','rotina','unbox'],NT={cosplay:'cosplay',fitness:'treino',gamer:'jogos',asmr:'asmr',pes:'pes'};
+const HOMES=[
+ {n:'Quarto alugado',c:0,rent:400,q:1,t:'Pequeno, barato e com vizinho curioso.'},
+ {n:'Apartamento',c:3000,rent:900,q:1.1,s:1,t:'+10% em fotos e vídeos, +1 de saúde mental por dia.'},
+ {n:'Estúdio próprio',c:9000,rent:1800,q:1.25,s:2,t:'+25% em fotos e vídeos, +2 de saúde mental por dia.'}];
+const TEAM=[
+ {id:'rita',n:'Rita, editora',c:45,t:'Vídeos rendem 30% mais. Às vezes atrasa a entrega.'},
+ {id:'beto',n:'Beto, moderador',c:35,t:'DMs e lives cansam 30% menos. Às vezes bloqueia quem não devia.'},
+ {id:'vania',n:'Vânia, empresária',c:60,t:'+20% nas assinaturas. Às vezes marca reunião cedo demais.'}];
+const MODS={
+ cofre:['Cofre vazio','Você começa com R$ 100 e 150 fãs.',s=>{s.money=100;s.fans=150}],
+ gato:['Herança felina','Você ganhou um gato e só R$ 200.',s=>{s.gear=['gato'];s.money=200}],
+ cancelada:['Cancelada','Hype zerado, 40 fãs e a cabeça cansada.',s=>{s.hype=0;s.fans=40;s.mental=60}],
+ aluguel:['Aluguel em dobro','O proprietário descobriu seu perfil. R$ 700 para começar.',s=>{s.money=700}],
+ viral:['Viral e exausta','Hype 80, energia 40 e saúde mental 45.',s=>{s.hype=80;s.energy=40;s.mental=45}],
+ pro:['Veterana sem nada','Habilidades no nível 2, R$ 50 e 20 fãs.',s=>{s.sk={foto:2,papo:2,edicao:2};s.money=50;s.fans=20}]};
+const RIVALS=['Kika Cifrão','Lola Engajada','Pérola Feed','Tata Algoritmo'],LOVES=['Rafa','Dani','Alex','Cris'];
 const GEAR=[
  {id:'ring',n:'Ring light',c:220,t:'+20% em fotos e vídeos'},
  {id:'gato',n:'Gato',c:300,t:'+5 de saúde mental por dia'},
  {id:'cam',n:'Câmera boa',c:900,t:'+35% em fotos e vídeos'},
  {id:'cadeira',n:'Cadeira gamer',c:650,t:'Lives e DMs gastam menos energia'},
  {id:'neon',n:'Letreiro neon',c:480,t:'Hype cai mais devagar'},
- {id:'mod',n:'Moderador contratado',c:1100,t:'DMs e lives desgastam metade'},
+ {id:'mod',n:'Robô anti-spam',c:1100,t:'DMs e lives desgastam menos'},
  {id:'conta',n:'Contadora',c:1400,t:'+15% na renda das assinaturas'}];
-const IC={foto:[0,56,126,195,219,195,126,0],video:[0,0,249,251,255,251,249,0],live:[66,153,36,90,90,36,153,66],dm:[0,126,129,165,129,126,24,8],promo:[2,14,126,254,254,126,46,34],pedido:[36,24,255,153,153,255,153,255],curso:[0,24,60,126,255,60,60,4],dormir:[30,4,8,30,224,64,224,0],amigas:[0,102,102,0,102,255,255,102],terapia:[0,102,255,255,126,60,24,0]};
+const IC={foto:[0,56,126,195,219,195,126,0],video:[0,0,249,251,255,251,249,0],live:[66,153,36,90,90,36,153,66],dm:[0,126,129,165,129,126,24,8],promo:[2,14,126,254,254,126,46,34],pedido:[36,24,255,153,153,255,153,255],curso:[0,24,60,126,255,60,60,4],familia:[24,60,126,255,126,102,102,0],amor:[0,54,127,127,62,28,8,0],facul:[0,254,130,186,130,186,254,0],dormir:[30,4,8,30,224,64,224,0],amigas:[0,102,102,0,102,255,255,102],terapia:[0,102,255,255,126,60,24,0]};
 const icon=k=>`<svg viewBox="0 0 8 8" fill="var(--gold)" shape-rendering="crispEdges" aria-hidden="true">${IC[k].map((b,y)=>[...Array(8)].map((_,x)=>b>>(7-x)&1?`<path d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</svg>`;
 
 let S=null,tab='acoes',ach=store.get('ach',{}),opt=store.get('opt',{som:true,crt:true}),busy=false;
 const has=g=>S.gear.includes(g),r=()=>.8+R()*.4;
-const quality=()=>(1+.2*S.sk.foto)*(1+(has('ring')?.2:0)+(has('cam')?.35:0))*(S.ch.niche=='cosplay'?1.2:1);
+const quality=()=>(1+.2*S.sk.foto)*(1+(has('ring')?.2:0)+(has('cam')?.35:0))*HOMES[S.home].q*(S.ch.niche=='cosplay'?1.2:1);
 const talk=()=>1+.22*S.sk.papo;
-const calm=()=>has('mod')?.5:1,asmr=()=>S.ch.niche=='asmr'?.55:1,sit=()=>has('cadeira')?.6:1;
+const crew=i=>S.team.includes(i),calm=()=>(has('mod')?.6:1)*(crew('beto')?.7:1),asmr=()=>S.ch.niche=='asmr'?.55:1,sit=()=>has('cadeira')?.6:1;
 const PEDIDOS=['Um fã pagou para você ler o manual da air fryer com voz séria.','Encomenda: 40 segundos olhando para a câmera, decepcionada com ele.','Pediram um áudio seu desejando boa sorte na prova do Detran.','Alguém comprou uma meia sua. Vai emoldurar, segundo ele.','Um moderador de fórum pediu um certificado de "fã nº 1" assinado.','Encomenda: vídeo de você amassando um pão francês. Sem perguntas.','Pagaram para você avaliar, com nota, a coleção de selos dele.'];
 const ACTS=[
- {id:'foto',n:'Ensaio de fotos',t:'Vende bem e gasta pouco',e:-20,s:-4,pose:'selfie',run:()=>({m:S.fans*.35*quality()*r(),h:5,post:1,x:pick(['Quarenta fotos, uma aproveitável. Média ótima.','A luz ajudou. A pilha de roupa ao fundo, não.','Você descobriu seu lado bom. É o esquerdo.'])})},
- {id:'video',n:'Gravar vídeo',t:'Rende mais, cansa mais',e:-32,s:-7,pose:'dance',run:()=>({m:S.fans*.6*quality()*r(),h:9,post:1,x:pick(['O vizinho apareceu no reflexo. Virou meme.','Doze tomadas e um tropeço que ficou no corte final.','O vídeo bombou. A trilha sonora livre de direitos, nem tanto.'])})},
- {id:'live',n:'Fazer live',t:'Gorjetas e hype',e:-28,s:-9,pose:'wave',run:()=>({e:-28*sit(),s:-9*calm(),m:S.fans*.45*talk()*r()*(S.ch.niche=='gamer'?1.4:1),h:8,post:1,x:pick(['Três horas de live. Duas delas dizendo "travou aí também?".','Alguém doou só para corrigir seu português.','O chat brigou sobre cuscuz. Audiência recorde.'])})},
+ {id:'foto',n:'Ensaio de fotos',t:'Vende bem e gasta pouco',e:-20,s:-4,pose:'selfie',run:()=>({m:S.fans*.3*quality()*r(),h:5,post:1,x:pick(['Quarenta fotos, uma aproveitável. Média ótima.','A luz ajudou. A pilha de roupa ao fundo, não.','Você descobriu seu lado bom. É o esquerdo.'])})},
+ {id:'video',n:'Gravar vídeo',t:'Rende mais, cansa mais',e:-32,s:-7,pose:'dance',run:()=>({m:S.fans*.48*quality()*r()*(crew('rita')?1.3:1),h:9,post:1,x:pick(['O vizinho apareceu no reflexo. Virou meme.','Doze tomadas e um tropeço que ficou no corte final.','O vídeo bombou. A trilha sonora livre de direitos, nem tanto.'])})},
+ {id:'live',n:'Fazer live',t:'Gorjetas e hype',e:-28,s:-9,pose:'wave',run:()=>({e:-28*sit(),s:-9*calm(),m:S.fans*.38*talk()*r()*(S.ch.niche=='gamer'?1.4:1),h:8,post:1,x:pick(['Três horas de live. Duas delas dizendo "travou aí também?".','Alguém doou só para corrigir seu português.','O chat brigou sobre cuscuz. Audiência recorde.'])})},
  {id:'dm',n:'Responder DMs',t:'Fãs ficam, paciência vai',e:-12,s:-10,pose:'phone',run:()=>({e:-12*sit(),s:-10*calm()*asmr(),m:S.fans*.3*talk()*r(),care:1,x:pick(['87 mensagens. 85 eram "oi".','Um fã contou a vida dele inteira. Você agora sabe do cunhado.','Você digitou "que legal!" 41 vezes.'])})},
  {id:'promo',n:'Divulgar nas redes',t:'Hype traz fãs novos',e:-15,s:-5,pose:'phone',run:()=>({h:14+4*S.sk.edicao,x:pick(['Você dançou uma trend de três semanas atrás. Funcionou.','Sua tia compartilhou sem entender do que se trata.','O algoritmo sorriu para você. Amanhã ele esquece.'])})},
  {id:'pedido',n:'Pedido especial',t:'Dinheiro certo, pedido estranho',e:-18,s:-12,pose:'think',run:()=>({s:-12*asmr(),m:(90+S.fans*.3)*r()*(S.ch.niche=='pes'?1.5:1),x:pick(PEDIDOS)})},
  {id:'curso',n:'Fazer curso',t:'Sobe uma habilidade',e:-15,s:0,pose:'think'},
  {id:'dormir',n:'Descansar',t:'Recupera energia',e:35,s:8,pose:'sleep',run:()=>({x:pick(['Você dormiu. O celular vibrou 214 vezes.','Cochilo de 20 minutos que durou 3 horas.','Sonhou que o Wi-Fi caiu. Acordou feliz.'])})},
  {id:'amigas',n:'Sair com as amigas',t:'Alivia a cabeça',e:-5,s:18,c:60,pose:'cheer',run:()=>({x:pick(['Ninguém falou de engajamento por duas horas inteiras.','Pastel, caldo de cana e fofoca. Terapêutico.','Uma amiga perguntou se dá dinheiro. As outras se aproximaram.'])})},
- {id:'terapia',n:'Terapia',t:'O melhor investimento do jogo',e:0,s:34,c:180,pose:'think',run:()=>({x:pick(['"E como isso faz você se sentir?" Boa pergunta.','Você descobriu que pode desligar as notificações.','Saiu de lá com lição de casa: dizer não.'])})}];
+ {id:'terapia',n:'Terapia',t:'O melhor investimento do jogo',e:0,s:34,c:180,pose:'think',run:()=>({x:pick(['"E como isso faz você se sentir?" Boa pergunta.','Você descobriu que pode desligar as notificações.','Saiu de lá com lição de casa: dizer não.'])})},
+ {id:'familia',n:'Visitar a família',t:'Família e cabeça em dia',e:-8,s:14,pose:'cheer',run:()=>{S.life.fam=clamp(S.life.fam+22,0,100);return{x:pick(['Sua avó serviu o terceiro prato. Recusar não é opção.','Seu tio perguntou do "canal". Você explicou. Ele assentiu sem entender.','Almoço, sofá e novela. Ninguém pediu selfie.'])}}},
+ {id:'amor',n:'Sair para um encontro',t:'Namoro também dá trabalho',e:-10,s:15,c:70,pose:'cheer',run:()=>{const L=S.life,n=!L.who;if(n)L.who=LOVES[dr(S.day,'amor')*4|0];L.amor=clamp(L.amor+20,0,100);return{x:n?`Você conheceu ${L.who} na fila do pastel. Trocaram números de verdade, em papel.`:pick([`${L.who} desligou o celular durante o jantar. Romântico.`,`${L.who} segurou a luz da sua foto sem reclamar.`,`Cinema com ${L.who}. Vocês dormiram no mesmo trecho.`])}}},
+ {id:'facul',n:'Faculdade',t:'10 sessões até o diploma',e:-20,s:-4,pose:'think',run:()=>{S.life.facul=clamp(S.life.facul+10,0,100);if(S.life.facul>=100)unlock('diploma');return{x:S.life.facul>=100?'Último trabalho entregue às 23h59. Você se formou!':pick(['Você estudou estatística. Entendeu seus próprios gráficos.','O grupo do trabalho tem cinco pessoas. Você é as cinco.','A professora também é assinante. Ninguém comentou nada.'])}}}];
 /* m dinheiro, f fãs em %, s saúde mental, e energia, h hype */
 const EVENTS=[
  {t:'Vazamento',x:'Um site republicou seu conteúdo pago sem permissão.',o:[['Pagar um serviço de remoção',{m:-200,s:-3},'Derrubaram quase tudo. Sensação de justiça: 7 de 10.'],['Denunciar você mesma, link por link',{e:-25,s:-10},'Quatro horas de formulários. Mas saiu do ar.'],['Usar como propaganda',{h:18,f:-6,s:-8},'Chegou gente nova. Alguns assinantes acharam que não precisavam mais pagar.']]},
@@ -190,19 +223,44 @@ const EVENTS=[
  {t:'Computador travando',x:'A tela azul apareceu no meio da edição.',o:[['Pagar o conserto',{m:-240},'O técnico viu a pasta "FINAL_final_7" e não julgou.'],['Desligar e ligar de novo',{e:-8,s:-5},'Funcionou depois da nona vez. Você perdeu só dois arquivos.']]},
  {t:'Aniversário do canal',x:'Os fãs lembraram da data. Você não.',o:[['Fazer uma promoção de aniversário',{f:12,h:10,m:-80},'Muita gente nova entrou pelo desconto e ficou pelo caos.'],['Bolo em off com as amigas',{s:15,m:-50},'Sem câmera, sem legenda. Bolo de verdade.']]},
  {t:'Oferta de emprego',x:'Uma agência de marketing quer contratar você em horário comercial.',o:[['Fazer um freela rápido',{m:380,e:-30,s:-6},'Sete reuniões para decidir um tom de azul.'],['Agradecer e recusar',{s:5,h:3},'Você releu a palavra "sinergia" no convite e teve certeza.']]},
- {t:'Mensagem que vale o dia',c:()=>S.mental<60,x:'Uma fã contou que seus vídeos animaram uma semana difícil dela.',o:[['Responder com carinho',{s:16,e:-3},'Você salvou a mensagem numa pasta chamada "ler quando precisar".']]}];
+ {t:'Mensagem que vale o dia',c:()=>S.mental<60,x:'Uma fã contou que seus vídeos animaram uma semana difícil dela.',o:[['Responder com carinho',{s:16,e:-3},'Você salvou a mensagem numa pasta chamada "ler quando precisar".']]},
+ {t:'A rival copiou você',c:()=>S.rival.rel<40,x:()=>`${S.rival.n} publicou uma foto com a sua pose, a sua luz e quase o seu nome.`,o:[['Rir e marcar ela no post',{h:12,s:-2},'O público adorou a novela.',()=>rel(10)],['Mandar indireta em vídeo',{h:18,s:-9},'Deu briga entre os fãs. Deu audiência também.',()=>rel(-20)]]},
+ {t:'Provocação ao vivo',c:()=>S.day>5&&S.rival.rel<20,x:()=>`${S.rival.n} disse numa live que você "é boa para quem está começando".`,o:[['Responder com números',{h:14,s:-7},'Você mostrou os gráficos. Ela mostrou os dela.',()=>rel(-15)],['Desejar sucesso',{f:5,s:3},'A educação confundiu todo mundo, inclusive ela.',()=>rel(15)]]},
+ {t:'Proposta da rival',c:()=>S.day>8&&S.rival.rel>-40,x:()=>`${S.rival.n} mandou mensagem: "Cansei de brigar. Vamos gravar juntas?"`,o:[['Gravar juntas',{f:14,h:15,e:-18},'O vídeo rendeu para as duas. Parece o começo de uma parceria.',()=>rel(35)],['Pedir um tempo',{s:4},'Ela respondeu com um joinha. Difícil interpretar um joinha.'],['Recusar e publicar o print',{h:20,s:-12},'Audiência altíssima. Consciência nem tanto.',()=>rel(-40)]]},
+ {t:'Café com a ex-rival',c:()=>S.rival.rel>=40,x:()=>`${S.rival.n} quer dividir uma dica de impostos e um pão de queijo.`,o:[['Ir ao café',{m:250,s:12},'A dica era boa. O pão de queijo, melhor.',()=>rel(15)],['Chamar para uma live em dupla',{h:16,f:8,e:-15},'Chat dividido em torcidas. Foi lindo.',()=>rel(15)]]},
+ {t:'Dona Neide assinou',c:()=>S.npc.neide==0&&S.day>3,x:'Dona Neide, 71 anos, assinou o perfil errado. Procurava uma receita de bolo.',o:[['Devolver o dinheiro e mandar a receita',{m:-25,s:8},'Ela agradeceu e assinou de novo, agora de propósito.',()=>S.npc.neide=1],['Fingir que não viu',{},'Ela mandou "bom dia" por DM mesmo assim.',()=>S.npc.neide=1]]},
+ {t:'Dona Neide opina',c:()=>S.npc.neide==1&&S.day>8,x:'Dona Neide mandou um áudio de seis minutos: a cortina está torta e você está magra.',o:[['Arrumar a cortina e agradecer',{s:7,f:3},'Ela tinha razão sobre a cortina.',()=>S.npc.neide=2],['Convidar para uma live de culinária',{h:20,f:8,e:-10},'Ela ensinou bolo de fubá para duas mil pessoas.',()=>{S.npc.neide=2;unlock('neide')}]]},
+ {t:'A turma da dona Neide',c:()=>S.npc.neide==2&&S.day>14,x:'Ela convenceu o grupo da hidroginástica inteiro a assinar.',o:[['Fazer um plano da terceira idade',{f:12,s:8},'São os únicos assinantes que nunca atrasam.',()=>unlock('neide')],['Mandar um vídeo de agradecimento',{f:7,h:10,e:-6},'O vídeo está na TV da academia, em repetição.',()=>unlock('neide')]]},
+ {t:'O fã generoso voltou',c:()=>S.npc.gen==0&&S.day>6,x:'Seu Osvaldo, que sempre dá gorjeta, perguntou como você está de verdade.',o:[['Contar que anda cansada',{s:12,m:80},'Ele mandou R$ 80 com a mensagem "para uma pizza e uma folga".',()=>S.npc.gen=1],['Responder com o texto padrão',{m:120},'Ele percebeu que era o texto padrão. Pagou assim mesmo.',()=>S.npc.gen=1]]},
+ {t:'O segredo de seu Osvaldo',c:()=>S.npc.gen==1&&S.day>14,x:'Ele contou que tem uma gráfica e quer imprimir um calendário seu, com você e o bairro.',o:[['Topar, dividindo o lucro',{m:600,e:-15,f:5},'Vendeu tudo. Março é a foto do cachorro da padaria.',()=>S.npc.gen=2],['Doar a renda ao abrigo de gatos',{s:16,h:15,f:6},'O abrigo ganhou teto novo. Você ganhou uma plaquinha.',()=>S.npc.gen=2]]},
+ {t:'Téo escreve muito',c:()=>S.npc.teo==0&&S.day>4,x:'Téo manda trinta mensagens por dia e fica triste quando você demora.',o:[['Explicar seus limites com gentileza',{s:2,f:1},'Ele pediu desculpas e ativou o modo silencioso. Nele mesmo.',()=>S.npc.teo=1],['Responder tudo para não magoar',{m:90,s:-14},'Agora são sessenta por dia.',()=>S.npc.teo=2]]},
+ {t:'Notícias do Téo',c:()=>S.npc.teo>0&&S.npc.teo<3&&S.day>12,x:()=>S.npc.teo==1?'Téo entrou num grupo de trilha e mandou uma foto no topo de um morro.':'Téo ficou chateado porque você tirou uma tarde de folga.',o:[['Mandar um parabéns ou um basta, conforme o caso',{s:6,f:2},'Era a mensagem certa. Você ficou mais leve.',()=>S.npc.teo=3],['Não responder',{s:-4},'O silêncio também responde, mas pesa.',()=>S.npc.teo=3]]},
+ {t:'Domingo da família',c:()=>S.life.fam<30,x:'Sua mãe mandou: "Ainda lembra o caminho de casa?" Com ponto final.',o:[['Ir almoçar hoje mesmo',{e:-10,s:12},'Tinha seu prato favorito. Já estava pronto, aliás.',()=>S.life.fam=clamp(S.life.fam+25,0,100)],['Prometer para a semana que vem',{s:-8},'Ela respondeu "tá". Você conhece esse "tá".',()=>S.life.fam=clamp(S.life.fam-10,0,100)]]},
+ {t:'Conversa séria',c:()=>S.life.who&&S.life.amor>25,x:()=>`${S.life.who} pergunta se pode contar aos pais com o que você trabalha.`,o:[['Contar juntos, com calma',{s:12},'Os pais ouviram, perguntaram do imposto de renda e serviram café.',()=>S.life.amor=clamp(S.life.amor+20,0,100)],['Pedir mais tempo',{s:-3},'Combinado sem drama. Por enquanto você é "da área digital".',()=>S.life.amor=clamp(S.life.amor-8,0,100)]]},
+ {t:'Prova no dia da gravação',c:()=>S.life.facul>0&&S.life.facul<100,x:'A prova final caiu no mesmo horário da sua melhor live.',o:[['Fazer a prova',{h:-8,e:-10,s:4},'Nota oito. A live pode esperar, o semestre não.',()=>{S.life.facul=clamp(S.life.facul+10,0,100);if(S.life.facul>=100)unlock('diploma')}],['Fazer a live',{m:200,h:10,s:-6},'Boa audiência. A professora assistiu e anotou.']]}];
+const rel=d=>S.rival.rel=clamp(S.rival.rel+d,-100,100);
 const ACH={
  primeira:['Primeira venda','Publique seu primeiro conteúdo'],cem:['Três dígitos','Chegue a 100 fãs'],quinh:['Meio milhar','Chegue a 500 fãs'],mil:['Milésima cadeira','Chegue a 1.000 fãs'],
  rica:['Conta gorda','Tenha R$ 10.000'],gato:['Dona de gato','Adote o gato'],zen:['Cabeça boa','Termine um dia com saúde mental 100'],tudo:['Estúdio completo','Compre todos os itens'],
- mes:['Um mês inteiro','Chegue ao fim do dia 30'],pro:['Profissional','Leve uma habilidade ao nível 5'],estranho:['Gosto não se discute','Atenda 10 pedidos personalizados'],burn:['Lição aprendida','Termine uma carreira em burnout']};
+ mes:['Um mês inteiro','Chegue ao fim do dia 30'],pro:['Profissional','Leve uma habilidade ao nível 5'],estranho:['Gosto não se discute','Atenda 10 pedidos personalizados'],rival:['Ultrapassagem','Passe a rival em número de fãs'],clic:['Clique perfeito','Acerte as três poses de um ensaio'],chat:['Mestra do chat','Faça uma live sem errar nenhuma mensagem'],casa:['Chave na mão','Mude para o estúdio próprio'],equipe:['Folha de pagamento','Tenha a equipe completa'],diploma:['Doutora dos boletos','Conclua a faculdade'],neide:['Turma da hidroginástica','Conquiste a dona Neide'],semana:['Desafiante','Termine um desafio da semana'],burn:['Lição aprendida','Termine uma carreira em burnout']};
 
 /* ---------- som ---------- */
 let ac;
 const beep=(...f)=>{if(!opt.som)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();f.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.type='square';o.frequency.value=q;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}};
 
 /* ---------- regras ---------- */
-const newGame=ch=>({v:1,ch,day:1,slot:0,money:420,fans:69,mental:80,energy:100,hype:20,price:25,sk:{foto:0,papo:0,edicao:0},gear:[],post:0,care:0,earned:0,peds:0,free:false,last:-1,log:[],best:69});
-const save=()=>{if(S)store.set('save',S)};
+const hash=t=>{let h=2166136261;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return(h>>>0)/4294967296};
+/* sorte fixa por dia: no desafio da semana, todos recebem as mesmas tendências e o mesmo sorteio de eventos */
+const dr=(day,k)=>hash(S.seed+'|'+day+'|'+k);
+const weekId=()=>{const d=new Date(Date.now()-3*36e5);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+const weekMod=w=>Object.keys(MODS)[Math.round(Date.parse(w)/6048e5)%6];
+/* completa partidas salvas em versões antigas */
+const up=s=>{if(!s)return s;s.seed??=String(R());s.len??=30;s.sat??={};s.home??=0;s.team??=[];s.life??={fam:50,amor:0,facul:0,who:''};s.npc??={neide:0,gen:0,teo:0};s.rival??={n:RIVALS[hash(s.seed)*4|0],fans:90,rel:0};return s};
+const newGame=(ch,week)=>{const s=up({v:2,ch,day:1,slot:0,money:420,fans:69,mental:80,energy:100,hype:20,price:25,sk:{foto:0,papo:0,edicao:0},gear:[],post:0,care:0,earned:0,peds:0,free:false,log:[],best:69,...(week?{week,seed:'semana '+week,len:14,mod:weekMod(week)}:{})});if(week)MODS[s.mod][2](s);return s};
+const slotKey=()=>S&&S.week?'sem':'save';
+const save=()=>{if(S)store.set(slotKey(),S)},wipe=()=>store.del(slotKey());
+const trend=()=>TRENDS[dr(S.day,'trend')*8|0],satur=t=>Math.max(.5,1-.15*(S.sat[t]||0));
+const rentOf=()=>(HOMES[S.home].rent+Math.floor(S.day/7)*50)*(S.mod=='aluguel'?2:1);
 const unlock=k=>{if(ach[k])return;ach[k]=1;store.set('ach',ach);setTimeout(()=>{toast(`<b class="px" style="color:var(--gold)">Conquista: ${ACH[k][0]}</b>`);beep(523,659,784,1046)},900)};
 const note=t=>{S.log.unshift(`Dia ${S.day}: ${t}`);S.log.length=Math.min(S.log.length,40)};
 function apply(d){
@@ -216,41 +274,89 @@ function apply(d){
 const delta=o=>'<span class="d">'+[['m','',brl],['f','fãs'],['s','mental'],['e','energia'],['h','hype']].filter(([k])=>o[k]).map(([k,n,f])=>`<span class="${o[k]>0?'up':'dn'}">${o[k]>0?'+':f?'':'−'}${f?f(o[k]):Math.abs(o[k])} ${n}</span>`).join('')+'</span>';
 function checkAch(){if(S.post)unlock('primeira');if(S.fans>=100)unlock('cem');if(S.fans>=500)unlock('quinh');if(S.fans>=1000)unlock('mil');if(S.money>=10000)unlock('rica');if(has('gato'))unlock('gato');if(S.gear.length==GEAR.length)unlock('tudo');if(Object.values(S.sk).some(v=>v>=5))unlock('pro');if(S.peds>=10)unlock('estranho')}
 const cost=a=>a.e<0?Math.round(a.e*(S.ch.niche=='fitness'?.75:1)*(['live','dm'].includes(a.id)?sit():1)):a.e;
-function doAct(id,skill){
+const MAKE=['foto','video','live'];
+function doAct(id,arg){
  if(busy||!S)return;const a=ACTS.find(q=>q.id==id);
- if(S.energy<-cost(a)||(a.c&&S.money<a.c))return;
- if(id=='curso'&&!skill)return chooseSkill();
+ if(S.energy<-cost(a)||(a.c&&S.money<a.c)||(id=='facul'&&S.life.facul>=100))return;
+ if(id=='curso'&&!arg)return chooseSkill();
+ if(MAKE.includes(id)&&!arg)return chooseTheme(id);
  let d,x;
- if(id=='curso'){const c=120+100*S.sk[skill];if(S.money<c)return;S.sk[skill]++;d={m:-c};x=`${SK[skill]} subiu para o nível ${S.sk[skill]}. O certificado veio em PDF torto.`}
+ if(id=='curso'){const c=120+100*S.sk[arg];if(S.money<c)return;S.sk[arg]++;d={m:-c};x=`${SK[arg]} subiu para o nível ${S.sk[arg]}. O certificado veio em PDF torto.`}
  else{d=a.run();x=d.x}
  d={s:a.s,...d,e:cost(a)};if(a.c)d.m=-a.c;if(id=='pedido')S.peds++;
+ if(MAKE.includes(id)){d.m*=arg.k*arg.g;d.h=Math.round(d.h*(.5+arg.k*arg.g*.5))+(arg.hot?4:0);d.s+=arg.s||0;d.f=arg.f||0;if(arg.th){S.sat[arg.th]=(S.sat[arg.th]||0)+1}if(arg.x)x=arg.x+' '+x}
  const h=apply(d);note(x);S.slot++;busy=true;beep(...(d.m>0?[660,880]:[440,554]));
  pose(a.pose,2300);toast(esc(x)+h,3600);render();save();
- setTimeout(()=>{busy=false;if(S.mental<=0)return gameOver('burn');if(S.slot>=3)endDay();else render()},1500);
+ setTimeout(()=>{busy=false;if(!S)return;if(S.mental<=0)return gameOver('burn');if(S.slot>=3)endDay();else render()},1500);
+}
+function chooseTheme(id){
+ const t=trend(),n=NT[S.ch.niche],go=o=>()=>id=='foto'?photoGame(o):id=='live'?liveGame(o):doAct(id,{g:1,...o});
+ const tired=k=>S.sat[k]>=.7?' (público cansando)':'';
+ const nocat=t=='gato'&&!has('gato');
+ const o=[[`Em alta: ${TH[t]}${tired(t)}`,go({th:t,hot:1,k:(nocat?1.05:t==n?1.4:1.25)*satur(t),x:nocat?'Você gravou sobre gatos sem ter um. O público pediu o gato.':''})]];
+ if(t!=n)o.push([`Seu nicho: ${TH[n]}${tired(n)}`,go({th:n,k:1.05*satur(n)})]);
+ o.push(['Ideia autoral: pode bombar ou flopar',go({k:.65+R()*.95})],['Voltar']);
+ dialog(`<h2>Qual é o tema?</h2><p>O tema em alta rende mais hoje. Repetir o mesmo tema cansa o público por alguns dias.</p>`,o,true);
+}
+let mg=0;
+function photoGame(o){
+ const id=++mg;let n=0,sum=0,perf=0,pos=0,t0=performance.now(),mark=50,lock=false;
+ dialog(`<h2>Ensaio: pose <span id="pn">1</span> de 3</h2><p id="pm">Toque quando a linha branca estiver na faixa verde.</p><div id="track"><u id="z1"></u><u id="z2"></u><i id="mk"></i></div><button id="shoot" class="go">Foto!</button>`,[['Pular o ensaio (nota média)',()=>{mg++;doAct('foto',{...o,g:.95})}]]);
+ const zone=()=>{mark=20+R()*60;$('z1').style.cssText=`left:${mark-12}%;width:24%`;$('z2').style.cssText=`left:${mark-4}%;width:8%`;t0=performance.now()};
+ const tick=t=>{if(id!=mg||!$('mk'))return;if(!lock){const p=((t-t0)/(1500-n*280))%2;pos=100*(p<0?0:p<1?p:2-p);$('mk').style.left=pos+'%'}requestAnimationFrame(tick)};
+ const shot=()=>{if(lock||id!=mg)return;lock=true;const d=Math.abs(pos-mark),g=d<=4.5?1:d<=12.5?.6:.1;sum+=g;if(g==1)perf++;n++;beep(g==1?1046:g>.5?784:220);$('pm').textContent=g==1?'Clique perfeito!':g>.5?'Boa foto.':'Olho fechado e dedo na lente.';
+  setTimeout(()=>{if(id!=mg)return;if(n<3){lock=false;$('pn').textContent=n+1;zone()}else{mg++;if(perf==3)unlock('clic');$('dlg').close();doAct('foto',{...o,g:.7+sum/3*.75})}},700)};
+ $('shoot').onclick=shot;zone();requestAnimationFrame(tick);
+}
+const MSG=[['r','bia_','Que luz linda hoje!'],['r','joao.pe','Seu vídeo me fez rir no ônibus'],['r','carol22','Como você começou?'],['r','neide_71','Boa noite, minha filha. Já jantou?'],['r','tuca','Primeira vez aqui, amei o quarto'],['r','lelê','Parabéns pela meta!'],['r','davi.m','Qual é o nome do gato?'],['r','nanda','Canta parabéns pra minha irmã?'],
+ ['i','promo_x','GANHE 10 MIL SEGUIDORES GRÁTIS'],['i','critico1','Na minha época era melhor'],['i','zzz','kkkkkkkkkkkkkkkkkk'],['i','palpite','Devia pintar essa parede de bege'],['i','cripto_br','Invista agora, retorno garantido'],['i','sono','primeiro!!!'],
+ ['b','anon88','Passa seu endereço aí'],['b','sem_foto','Vou descobrir onde você mora'],['b','hater7','Você é ridícula, desiste'],['b','fake.of','Oi, sou do suporte, manda sua senha'],['b','insist','Responde ou eu espalho mentira sua']];
+function liveGame(o){
+ const id=++mg,bs=crew('beto')?1:3,sh=k=>MSG.filter(m=>m[0]==k).sort(()=>R()-.5),L=[...sh('b').slice(0,bs),...sh('i').slice(0,2),...sh('r').slice(0,8-bs-2)].sort(()=>R()-.5);
+ let n=0,ok=0,hurt=0,lost=0,t0=0,lock=false,hist=[];const T=5000;
+ dialog(`<h2>Você está ao vivo</h2><p>Responda quem é gentil, ignore spam e palpite, bloqueie ameaça e golpe.</p><div id="chat" aria-live="polite"></div><div id="ltime"><u></u></div><div class="three"><button data-r="r">Responder</button><button data-r="i">Ignorar</button><button data-r="b">Bloquear</button></div>`,[['Pular o chat (nota média)',()=>{mg++;doAct('live',{...o,g:.95})}]]);
+ const draw=()=>{$('chat').innerHTML=hist.slice(-3).map(x=>`<p class="old">${x}</p>`).join('')+`<p class="now"><b>${L[n][1]}</b> ${L[n][2]}</p>`;t0=performance.now()};
+ const ans=k=>{if(lock||id!=mg)return;lock=true;const m=L[n],good=k==m[0]||(m[0]=='i'&&k=='b'&&/promo|cripto/.test(m[1]));if(good)ok++;else if(m[0]=='b')hurt+=2;else if(m[0]=='r'&&k=='b')lost++;beep(good?880:220);
+  hist.push(`<b>${m[1]}</b> ${good?'<span class="up">Boa!</span>':m[0]=='b'?'<span class="dn">Era caso de bloquear</span>':m[0]=='r'?'<span class="dn">Era um fã legal</span>':'<span class="dn">Era só ignorar</span>'}`);
+  if(++n<L.length){lock=false;draw()}else{mg++;if(ok==L.length)unlock('chat');$('dlg').close();doAct('live',{...o,g:.7+.7*ok/L.length,s:-hurt,f:-lost*.5})}};
+ $('dbox').querySelector('.three').onclick=e=>{const b=e.target.closest('[data-r]');if(b)ans(b.dataset.r)};
+ const tick=t=>{if(id!=mg||!$('ltime'))return;const p=clamp((t-t0)/T,0,1);$('ltime').firstChild.style.width=100-p*100+'%';if(p>=1)ans('i');requestAnimationFrame(tick)};
+ draw();requestAnimationFrame(tick);
 }
 function endDay(){
- const sub=S.fans*S.price/30*.8*(has('conta')?1.15:1),pf=S.price/25;
+ const sub=S.fans*S.price/30*.8*(has('conta')?1.15:1)*(crew('vania')?1.2:1),pf=S.price/25;
  const gain=Math.round((S.hype*.36+2)*(.8+.2*quality())/Math.pow(pf,1.1)*r());
  const lost=Math.round(S.fans*(.03+(S.post?0:.06)+Math.max(0,pf-1)*.025)*(S.care?.5:1)*r());
- const rent=S.day%7==0?400+Math.floor(S.day/7)*50:0,food=25;
- S.fans=Math.max(0,S.fans+gain-lost);S.best=Math.max(S.best,S.fans);S.money+=Math.round(sub)-rent-food;S.earned+=Math.round(sub);
+ const rent=S.day%7==0?rentOf():0,food=25,pay=TEAM.filter(t=>crew(t.id)).reduce((a,t)=>a+t.c,0),news=[],L=S.life,V=S.rival;
+ S.fans=Math.max(0,S.fans+gain-lost);S.best=Math.max(S.best,S.fans);S.money+=Math.round(sub)-rent-food-pay;S.earned+=Math.round(sub);
  if(has('gato'))S.mental=clamp(S.mental+5,0,100);
+
+ S.mental=clamp(S.mental+(HOMES[S.home].s||0)-(L.fam<20?2:0),0,100);
+ L.fam=Math.max(0,L.fam-3);if(L.who){L.amor=Math.max(0,L.amor-4);if(L.amor==0){news.push(`${L.who} achou melhor vocês serem só amigos. Doeu um pouco.`);S.mental=clamp(S.mental-8,0,100);L.who=''}}
+ for(const k in S.sat)S.sat[k]*=.72;
+ if(crew('rita')&&R()<.12){S.hype=Math.max(0,S.hype-6);news.push('A Rita atrasou uma entrega. Hype −6.')}
+ if(crew('beto')&&R()<.1){S.fans=Math.max(0,S.fans-3);news.push('O Beto bloqueou três fãs por engano. Um era a sua prima.')}
+ const early=crew('vania')&&R()<.15;if(early)news.push('A Vânia marcou reunião às 7h. Amanhã você acorda com menos energia.');
+ if(pay&&S.money<0){S.team=[];news.push('Sem dinheiro para os salários, a equipe foi embora.')}
+ const ahead=V.fans>S.fans;V.fans=Math.round(V.fans*(1.035+dr(S.day,'rival')*.045)+3);
+ if(V.rel>=60)S.fans+=Math.ceil(S.fans*.01);
+ if(ahead&&S.fans>V.fans){unlock('rival');news.push(`Você passou ${V.n} em número de fãs!`)}
  if(S.mental>=100)unlock('zen');
  S.hype=Math.round(S.hype*(has('neon')?.88:.78));
- const d=S.day,p=S.post;S.day++;S.slot=0;S.post=0;S.care=0;S.energy=clamp(S.energy+50,0,100);
+ const d=S.day,p=S.post;S.day++;S.slot=0;S.post=0;S.care=0;S.energy=clamp(S.energy+50-(early?20:0),0,100);
  checkAch();save();render();pose('sleep',2500);beep(392,330,262);
  dialog(`<h2>Fim do dia ${d}</h2><table>
  <tr><td>Assinaturas (já sem os 20% da plataforma)</td><td class="up">+${brl(sub)}</td></tr>
- <tr><td>Comida e internet</td><td class="dn">${brl(-food)}</td></tr>${rent?`<tr><td>Aluguel da semana</td><td class="dn">${brl(-rent)}</td></tr>`:''}
- <tr><td>Fãs novos</td><td class="up">+${gain}</td></tr><tr><td>Fãs que cancelaram</td><td class="dn">−${lost}</td></tr></table>
+ <tr><td>Comida e internet</td><td class="dn">${brl(-food)}</td></tr>${rent?`<tr><td>Aluguel da semana</td><td class="dn">${brl(-rent)}</td></tr>`:''}${pay?`<tr><td>Salários da equipe</td><td class="dn">${brl(-pay)}</td></tr>`:''}
+ <tr><td>Fãs novos</td><td class="up">+${gain}</td></tr><tr><td>Fãs que cancelaram</td><td class="dn">−${lost}</td></tr><tr><td>${V.n}, sua ${V.rel>=40?'parceira':'rival'}</td><td>${V.fans.toLocaleString('pt-BR')} fãs</td></tr></table>${news.map(n=>`<p style="color:var(--gold)">${n}</p>`).join('')}
  <p>${!p?'Você não postou nada hoje e o público notou.':d%7==6?'Amanhã vence o aluguel.':pick(TIPS)}</p>`,[['Próximo dia',morning]]);
 }
 function morning(){
  if(S.money<-600)return gameOver('falida');
- if(S.day==31&&!S.free)return ending();
- if(S.day>2&&R()<.55){const rec=S.rec||[],i=pick(EVENTS.map((e,i)=>i).filter(i=>!rec.includes(i)&&(!EVENTS[i].c||EVENTS[i].c())));S.rec=[i,...S.rec||[]].slice(0,10);save();event(EVENTS[i])}else render();
+ if(S.day>S.len&&!S.free)return ending();
+ if(S.day>2&&dr(S.day,'tem')<.62){const rec=S.rec||[],pool=EVENTS.map((e,i)=>i).filter(i=>!rec.includes(i)&&(!EVENTS[i].c||EVENTS[i].c())),i=pool[dr(S.day,'qual')*pool.length|0];S.rec=[i,...S.rec||[]].slice(0,10);save();event(EVENTS[i])}else render();
 }
-function event(ev){beep(740,740);dialog(`<h2>${ev.t}</h2><p>${ev.x}</p>`,ev.o.map(([l,d,x])=>[l,()=>{const h=apply(d);note(`${ev.t}. ${x}`);save();render();if(S.mental<=0)return gameOver('burn');dialog(`<h2>${ev.t}</h2><p>${x}</p>${h}`,[['Continuar',render]])}]))}
+function event(ev){beep(740,740);const tx=typeof ev.x=='function'?ev.x():ev.x;dialog(`<h2>${ev.t}</h2><p>${tx}</p>`,ev.o.map(([l,d,x,fn])=>[l,()=>{fn&&fn();const h=apply(d);note(`${ev.t}. ${x}`);save();render();if(S.mental<=0)return gameOver('burn');dialog(`<h2>${ev.t}</h2><p>${x}</p>${h}`,[['Continuar',render]])}]))}
 const recap=()=>`<table><tr><td>Total faturado</td><td>${brl(S.earned)}</td></tr><tr><td>Saldo</td><td>${brl(S.money)}</td></tr><tr><td>Recorde de fãs</td><td>${S.best}</td></tr><tr><td>Saúde mental</td><td>${S.mental}</td></tr></table>`;
 /* ---------- ranking ---------- */
 const points=s=>Math.max(0,Math.round(s.money))+s.fans*10+s.mental*50;
@@ -260,38 +366,69 @@ const API='https://wyqmmnjqvnbptbzegbmi.supabase.co/rest/v1/',KEY='sb_publishabl
 const api=async(path,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const q=await fetch(API+path,{method:body?'POST':'GET',signal:c.signal,headers:{apikey:KEY,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});if(!q.ok)throw new Error('HTTP '+q.status);return await q.json()}finally{clearTimeout(t)}};
 const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const x=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return[x.slice(0,8),x.slice(8,12),x.slice(12,16),x.slice(16,20),x.slice(20)].join('-')};
 let token=store.get('token',null);
-const runRow=t=>({name:S.ch.name,score:points(S),money:Math.round(S.money),fans:S.fans,mental:S.mental,final:t});
-const keepLocal=r=>{const l=[...store.get('runs',[]),r].sort((a,b)=>b.score-a.score).slice(0,10);store.set('runs',l)};
+const runRow=t=>({name:S.ch.name,score:points(S),money:Math.round(S.money),fans:S.fans,mental:S.mental,final:t,week:S.week||''});
+const keepLocal=r=>{const l=[...store.get('runs',[]).filter(q=>!q.week||q.week==weekId()),r].sort((a,b)=>b.score-a.score).slice(0,30);store.set('runs',l)};
 async function sendRow(row){
  if(!token)store.set('token',token=uuid());
- const q=await api('rpc/enviar_pontuacao',{p_token:token,p_nome:row.name,p_saldo:row.money,p_fas:row.fans,p_mental:row.mental,p_final:row.final});
- store.set('rid',q.id);return q.r}
+ const q=await api('rpc/'+(row.week?'enviar_semana':'enviar_pontuacao'),{p_token:token,...(row.week?{p_semana:row.week}:{}),p_nome:row.name,p_saldo:row.money,p_fas:row.fans,p_mental:row.mental,p_final:row.final});
+ if(q.id)store.set(row.week?'rids':'rid',q.id);return q.r}
 const rows=(l,me)=>l.map((r,i)=>`<div class="row" ${me&&r.id==me?'style="border-color:var(--gold)"':''}><span style="font-size:28px;color:var(--gold);width:32px">${i+1}</span><div style="flex:1"><h3>${esc(String(r.name||'Sem nome').slice(0,18))}</h3><p>${esc(String(r.final||'').slice(0,40))}. ${num(r.fans)} fãs</p></div><b style="font-size:24px">${num(r.score)}</b></div>`).join('');
 let rk=0;
-async function ranking(){
- const t=++rk,mine=store.get('runs',[]);
- dialog(`<h2>Ranking</h2><p class="soft">Pontos: saldo + 10 por fã + 50 por ponto de saúde mental, ao fim do dia 30.</p><div id="rk-on" class="opts"><p>Buscando os recordes...</p></div><h3>Suas partidas neste aparelho</h3><div class="opts">${mine.length?rows(mine.slice(0,5)):'<p class="soft">Termine os 30 dias para registrar a primeira.</p>'}</div>`,[['Fechar']],true);
+async function ranking(wk){
+ const t=++rk,mine=store.get('runs',[]).filter(r=>wk?r.week==weekId():!r.week);
+ dialog(`<h2>${wk?'Ranking da semana':'Ranking geral'}</h2><p class="soft">Pontos: saldo + 10 por fã + 50 por ponto de saúde mental${wk?`, ao fim de 14 dias. Zera na segunda-feira.`:', ao fim do dia 30.'}</p><div id="rk-on" class="opts"><p>Buscando os recordes...</p></div><h3>Suas partidas neste aparelho</h3><div class="opts">${mine.length?rows(mine.slice(0,5)):'<p class="soft">Termine uma partida para registrar a primeira.</p>'}</div>`,[[wk?'Ver ranking geral':'Ver ranking da semana',()=>ranking(!wk)],['Fechar']],true);
  const put=h=>{const e=$('rk-on');if(t==rk&&e)e.innerHTML=h};
- try{const l=(await api('ranking?select=id,nome,pontos,fas,final&order=pontos.desc,id.asc&limit=20')).map(d=>({id:d.id,name:d.nome,score:d.pontos,fans:d.fas,final:d.final}));
-  put(l.length?rows(l,store.get('rid',null)):'<p>O ranking está vazio. O primeiro lugar é de quem terminar primeiro.</p>')
+ try{const l=(await api((wk?'ranking_semana?semana=eq.'+weekId()+'&':'ranking?')+'select=id,nome,pontos,fas,final&order=pontos.desc,id.asc&limit=20')).map(d=>({id:d.id,name:d.nome,score:d.pontos,fans:d.fas,final:d.final}));
+  put(l.length?rows(l,store.get(wk?'rids':'rid',null)):'<p>O ranking está vazio. O primeiro lugar é de quem terminar primeiro.</p>')
  }catch{put('<p>O ranking on-line não está disponível agora. Tente de novo mais tarde.</p>')}
+}
+async function showCard(t,x,row,st){
+ dialog('<h2>Montando o cartão...</h2>',[]);try{await document.fonts?.ready}catch{}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),slab='"Alfa Slab One",Rockwell,serif',mono='VT323,monospace';
+ g.fillStyle='#1d1247';g.fillRect(0,0,W,H);
+ let pic=null;try{pic=world&&world.snap(960,700)}catch{}
+ g.fillStyle='#38207e';g.fillRect(60,190,960,700);if(pic){g.imageSmoothingEnabled=false;g.drawImage(pic,60,190,960,700)}
+ g.strokeStyle='#ff7ac6';g.lineWidth=8;g.strokeRect(60,190,960,700);
+ const fit=(q,size,f,max)=>{do{g.font=`${size}px ${f}`;size-=2}while(g.measureText(q).width>max&&size>20)};
+ g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle='#b02a83';fit('Fã Pago 64',96,slab,900);g.fillText('Fã Pago 64',60,138);g.fillStyle='#fff4fb';g.fillText('Fã Pago 64',60,130);
+ g.fillStyle='#120a30e6';g.fillRect(64,770,952,116);g.fillStyle='#fff4fb';fit(S.ch.name,64,slab,900);g.fillText(S.ch.name,92,850);
+ g.fillStyle='#ff7ac6';fit(t,70,slab,960);g.fillText(t,60,985);
+ g.fillStyle='#ffd04a';g.font='110px '+mono;g.fillText(num(row.score)+' pontos',60,1090);
+ g.fillStyle='#cdbdf5';fit(`${num(row.fans)} fãs   ${brl(row.money)}   saúde mental ${row.mental}`,52,mono,960);g.fillText(`${num(row.fans)} fãs   ${brl(row.money)}   saúde mental ${row.mental}`,60,1160);
+ g.fillStyle='#ff7ac6';g.fillRect(0,1230,W,120);g.fillStyle='#2a0a3a';const site=(location.host+location.pathname).replace(/index\.html$|\/$/g,'');fit((row.week?'Desafio da semana: ':'Jogue: ')+site,50,mono,960);g.fillText((row.week?'Desafio da semana: ':'Jogue: ')+site,60,1306);
+ const blob=await new Promise(q=>c.toBlob(q,'image/png')),url=URL.createObjectURL(blob),file=new File([blob],'fa-pago-64.png',{type:'image/png'});
+ const can=(()=>{try{return navigator.canShare&&navigator.canShare({files:[file]})}catch{return false}})();
+ const again=()=>{dialog(`<h2>Seu cartão</h2><img id="card" src="${url}" alt="Cartão com o resultado: ${esc(t)}, ${num(row.score)} pontos">`,[
+  ...(can?[['Compartilhar',()=>{navigator.share({files:[file],text:`Fiz ${num(row.score)} pontos no Fã Pago 64. Tenta aí: ${location.href}`}).catch(()=>{});again()}]]:[]),
+  ['Baixar imagem',()=>{const a=document.createElement('a');a.href=url;a.download='fa-pago-64.png';document.body.append(a);a.click();a.remove();again()}],
+  ['Voltar ao resultado',()=>{URL.revokeObjectURL(url);finish(t,x,row,st)}]])};again();
 }
 function finish(t,x,row,st){
  dialog(`<h2>Final: ${t}</h2><p>${x}</p>${recap()}<p style="font-size:26px;color:var(--gold)">${num(row.score)} pontos</p>${st?`<p>${st}</p>`:'<p class="soft">Se enviar, seu nome artístico e seus números ficam visíveis para quem abrir o jogo.</p>'}`,
  [...(st&&!st.startsWith('Não')?[]:[[st?'Tentar enviar de novo':'Enviar para o ranking',async()=>{
   dialog('<h2>Enviando...</h2>',[]);let m;
-  try{m=await sendRow(row)=='ok'?'Pontuação enviada para o ranking.':'Seu recorde no ranking é maior que esse, então ele foi mantido.'}
+  try{const q=await sendRow(row);m=q=='ok'?'Pontuação enviada para o ranking.':q=='encerrada'?'Esse desafio já terminou, então o ranking da semana virou. A partida ficou guardada neste aparelho.':'Seu recorde no ranking é maior que esse, então ele foi mantido.'}
   catch{m='Não foi possível enviar. Confira sua conexão e tente de novo. A partida ficou guardada neste aparelho.'}
   finish(t,x,row,m)}]]),
- ['Continuar em modo livre',()=>{S.free=true;save();render()}],['Voltar ao menu',()=>{store.del('save');S=null;title()}]]);
+ ['Ver cartão para compartilhar',()=>showCard(t,x,row,st)],...(S.week?[]:[['Continuar em modo livre',()=>{S.free=true;save();render()}]]),['Voltar ao menu',()=>{wipe();S=null;title()}]]);
 }
 function ending(){
- unlock('mes');pose('cheer',6000);beep(523,659,784,1046,1318);
- const [t,x]=S.mental<30?['Famosa e frita','Os números cresceram, você encolheu. Próxima meta: uma semana sem abrir o aplicativo.']:S.fans>=1000&&S.money>=10000?['Império próprio','Você contratou equipe, abriu empresa e agora dá palestra sobre "autenticidade".']:S.fans>=1000?['Fenômeno da internet','Reconhecem você na padaria. O pão continua o mesmo preço.']:S.money>=8000?['Reserva de emergência','Pouca fama, conta cheia. Sua gerente do banco aprendeu seu nome.']:S.mental>=70?['Vida equilibrada','Nada de fama absurda, mas você dorme oito horas. Muita gente grande inveja.']:['Sobreviveu ao mês','Pagou as contas e aprendeu a editar vídeo. Já é currículo.'];
+ unlock(S.week?'semana':'mes');pose('cheer',6000);beep(523,659,784,1046,1318);
+ const L=S.life,big=S.week?400:1000,rich=S.week?3000:10000,V=S.rival;
+ const [t,x]=S.mental<30?['Famosa e frita','Os números cresceram, você encolheu. Próxima meta: uma semana sem abrir o aplicativo.']
+ :S.fans>=big&&S.money>=rich?['Império próprio','Você contratou equipe, abriu empresa e agora dá palestra sobre "autenticidade".']
+ :V.rel>=60&&S.fans>=big*.6?['Dupla de milhões',`Você e ${V.n} abriram um canal juntas. A briga virou abertura do programa.`]
+ :L.facul>=100?['Diplomada','Você se formou com um TCC sobre a própria carreira. A banca pediu autógrafo.']
+ :S.fans>=big?['Fenômeno da internet','Reconhecem você na padaria. O pão continua o mesmo preço.']
+ :L.amor>=80?['Amor e boletos',`Você e ${L.who} foram morar juntos. Metade do aluguel, o dobro de meias perdidas.`]
+ :L.fam>=85?['Domingo em família','O almoço de domingo virou sagrado, e sua avó virou a convidada mais pedida do perfil.']
+ :S.money>=rich*.8?['Reserva de emergência','Pouca fama, conta cheia. Sua gerente do banco aprendeu seu nome.']
+ :S.mental>=70?['Vida equilibrada','Nada de fama absurda, mas você dorme oito horas. Muita gente grande inveja.']
+ :[S.week?'Sobreviveu à semana':'Sobreviveu ao mês','Pagou as contas e aprendeu a editar vídeo. Já é currículo.'];
  const row=runRow(t);if(!S.ranked){S.ranked=true;keepLocal(row);save()}finish(t,x,row);
 }
 function gameOver(k){
- if(k=='burn')unlock('burn');pose('sad',9e9);beep(330,294,247,196);const rc=recap();store.del('save');
+ if(k=='burn')unlock('burn');pose('sad',9e9);beep(330,294,247,196);const rc=recap();wipe();
  dialog(`<h2>${k=='burn'?'Burnout':'Conta no vermelho'}</h2><p>${k=='burn'?`${esc(S.ch.name)} pausou o perfil e foi passar um tempo na casa da mãe, com bolo e sem notificações. Fez bem.`:'O proprietário trocou a fechadura e o banco trocou o tom de voz. Hora de recomeçar com um orçamento.'}</p>${rc}`,[['Voltar ao menu',()=>{S=null;title()}]]);
 }
 
@@ -302,35 +439,46 @@ let canEsc=false;
 function dialog(html,btns,esc=false){canEsc=esc;$('dbox').innerHTML=html+'<div class="opts"></div>';const o=$('dbox').lastChild;btns.forEach(([l,f,off],i)=>{const b=document.createElement('button');b.textContent=l;b.disabled=!!off;if(btns.length==1||(esc&&i==btns.length-1&&btns.length<2))b.className='go';b.onclick=()=>{beep(600);$('dlg').close();f&&f()};o.append(b)});if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 $('dlg').addEventListener('cancel',e=>{if(!canEsc)e.preventDefault()});
 function chooseSkill(){dialog('<h2>Qual curso?</h2><p>Imagem melhora fotos e vídeos. Carisma melhora lives e DMs. Marketing aumenta o hype da divulgação.</p>',[...Object.entries(SK).map(([k,n])=>{const l=S.sk[k],c=120+100*l;return[l>=5?`${n}: nível máximo`:`${n}, nível ${l+1} por ${brl(c)}`,()=>doAct('curso',k),l>=5||S.money<c]}),['Voltar']],true)}
-const TABS={acoes:'Ações',loja:'Loja',perfil:'Perfil',diario:'Diário'};
+const TABS={acoes:'Ações',loja:'Loja',vida:'Vida',perfil:'Perfil',diario:'Diário'};
 function render(){
  if(!S)return;
  $('bars').innerHTML=[['Mental',S.mental,'var(--gold)'],['Energia',S.energy,'var(--green)'],['Hype',S.hype,'var(--pink)']].map(([n,v,c])=>`<div><span>${n}</span><i><u style="width:${v}%;background:${v<25&&n!='Hype'?'var(--red)':c}"></u></i><span>${v}</span></div>`).join('')+`<div style="grid-template-columns:1fr auto"><span style="color:var(--green)">${brl(S.money)}</span><span style="color:var(--blue)">${S.fans.toLocaleString('pt-BR')} fãs</span></div>`;
- $('when').innerHTML=`<b>Dia ${S.day}${S.free?'':' de 30'}</b><br>${['Manhã','Tarde','Noite'][Math.min(S.slot,2)]}<br><button id="home">Menu</button>`;
+ $('when').innerHTML=`<b>Dia ${S.day}${S.free?'':' de '+S.len}</b><br>${['Manhã','Tarde','Noite'][Math.min(S.slot,2)]}<br><button id="home">Menu</button>`;
  $('home').onclick=()=>{if(!busy){save();title()}};
  $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k==tab}">${n}</button>`).join('');
  const B=$('body'),y=B.scrollTop;
- B.innerHTML=tab=='acoes'?`<p class="soft">${esc(S.ch.name)} tem ${3-Math.min(S.slot,3)} ${S.slot==2?'ação':'ações'} hoje. ${S.day%7==0?'O aluguel vence hoje.':`Aluguel em ${7-S.day%7} ${7-S.day%7==1?'dia':'dias'}.`}</p><div class="acts">${ACTS.map(a=>{const e=cost(a),no=busy||S.energy<-e||(a.c&&S.money<a.c)||(a.id=='curso'&&Object.values(S.sk).every(v=>v>=5));return`<button class="act" data-a="${a.id}" ${no?'disabled':''}>${icon(a.id)}<b>${a.n}</b><small>${a.t}. ${e?`${e>0?'+':'−'}${Math.abs(e)} energia`:''}${a.c?` ${brl(-a.c)}`:''}</small></button>`}).join('')}</div>`
+ B.innerHTML=tab=='acoes'?`<p class="soft">${esc(S.ch.name)} tem ${3-Math.min(S.slot,3)} ${S.slot==2?'ação':'ações'} hoje. ${S.day%7==0?'O aluguel vence hoje.':`Aluguel em ${7-S.day%7} ${7-S.day%7==1?'dia':'dias'}.`}</p><div class="hot"><span>Em alta hoje</span><b class="px" style="color:var(--gold)">${TH[trend()]}</b></div><div class="acts">${ACTS.map(a=>{const e=cost(a),no=busy||S.energy<-e||(a.c&&S.money<a.c)||(a.id=='curso'&&Object.values(S.sk).every(v=>v>=5))||(a.id=='facul'&&S.life.facul>=100);return`<button class="act" data-a="${a.id}" ${no?'disabled':''}>${icon(a.id)}<b>${a.n}</b><small>${a.t}. ${e?`${e>0?'+':'−'}${Math.abs(e)} energia`:''}${a.c?` ${brl(-a.c)}`:''}</small></button>`}).join('')}</div>`
  :tab=='loja'?GEAR.map(g=>`<div class="row"><div><h3>${g.n}</h3><p>${g.t}</p></div><button data-g="${g.id}" ${has(g.id)||S.money<g.c?'disabled':''}>${has(g.id)?'Comprado':brl(g.c)}</button></div>`).join('')
+ :tab=='vida'?lifeTab()
  :tab=='perfil'?`<h2>${esc(S.ch.name)}</h2><p class="soft">${S.ch.age} anos. Nicho: ${NICHES[S.ch.niche][0]}. ${NICHES[S.ch.niche][1]}</p>
  <div class="row"><div style="flex:1"><h3><label for="price">Assinatura mensal: <span id="pv">${brl(S.price)}</span></label></h3><input type="range" id="price" min="10" max="60" step="5" value="${S.price}"><p>Preço baixo atrai mais gente. Acima de R$ 25, mais fãs cancelam.</p></div></div>
  <div class="row"><div style="flex:1">${Object.entries(SK).map(([k,n])=>`<p style="display:flex;justify-content:space-between"><span>${n}</span><span class="pips" aria-label="nível ${S.sk[k]} de 5">${'■'.repeat(S.sk[k])}${'□'.repeat(5-S.sk[k])}</span></p>`).join('')}</div></div><h3>Trocar de roupa</h3><div class="chips">${chips('fit',FITS,S.ch.fit)}</div>`
  :S.log.length?S.log.map(l=>`<p>${esc(l)}</p>`).join(''):'<p class="soft">Nada por aqui ainda. O diário começa na sua primeira ação.</p>';
- B.scrollTop=y;if(world)world.gear(S.gear);idle();
+ B.scrollTop=y;if(world){world.gear(S.gear);world.home(S.home)}idle();
+}
+function lifeTab(){
+ const V=S.rival,L=S.life,H=HOMES[S.home],nx=HOMES[S.home+1],m=(n,v,c,t)=>`<div><p style="display:flex;justify-content:space-between;color:var(--ink)"><span>${n}</span><span>${t??Math.round(v)}</span></p><div class="meter"><u style="width:${clamp(v,0,100)}%;background:${c}"></u></div></div>`;
+ const top=Math.max(V.fans,S.fans,1),mood=V.rel>=60?'Parceira de canal: traz fãs novos todo dia':V.rel>=40?'Virou aliada':V.rel>-20?'Observa você de longe':'Clima péssimo';
+ return`<h2>${V.n}</h2><div class="row"><div style="flex:1">${m(esc(S.ch.name),S.fans/top*100,'var(--blue)',S.fans.toLocaleString('pt-BR')+' fãs')}${m(V.n,V.fans/top*100,'var(--red)',V.fans.toLocaleString('pt-BR')+' fãs')}<p>${mood}.</p></div></div>
+ <h2>Fora da tela</h2><div class="row"><div style="flex:1">${m('Família',L.fam,'var(--gold)')}${m(L.who?'Namoro com '+L.who:'Namoro',L.amor,'var(--pink)',L.who?undefined:'sem encontros ainda')}${m('Faculdade',L.facul,'var(--green)',L.facul>=100?'formada':Math.round(L.facul)+'%')}<p>Família e namoro caem um pouco a cada dia. Família abaixo de 20 pesa na cabeça.</p></div></div>
+ <h2>Casa</h2><div class="row"><div><h3>${H.n}</h3><p>${H.t} Próximo aluguel: ${brl(rentOf())}.</p></div></div>${nx?`<div class="row"><div><h3>${nx.n}</h3><p>${nx.t} Aluguel de ${brl(nx.rent)} por semana.</p></div><button data-h="1" ${S.money<nx.c?'disabled':''}>${brl(nx.c)}</button></div>`:''}
+ <h2>Equipe</h2>${TEAM.map(t=>`<div class="row"><div><h3>${t.n}</h3><p>${t.t} ${brl(t.c)} por dia.</p></div><button data-w="${t.id}" ${!crew(t.id)&&S.money<t.c*3?'disabled':''}>${crew(t.id)?'Dispensar':'Contratar'}</button></div>`).join('')}`;
 }
 const chips=(k,o,v)=>Object.entries(o).map(([i,n])=>`<button type="button" data-k="${k}" data-v="${i}" aria-pressed="${i==v}">${Array.isArray(n)?n[0]:n}</button>`).join('');
 const swatch=(k,o,v,n)=>o.map((c,i)=>`<button type="button" class="sw" style="--c:${c}" data-k="${k}" data-v="${c}" aria-label="${n} ${i+1}" aria-pressed="${c==v}"></button>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;beep(500);$('body').scrollTop=0;render()}};
-$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{a,g,k,v}=b.dataset;
+$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{a,g,k,v,w,h}=b.dataset;if((w||h)&&busy)return;
  if(a)doAct(a);
  else if(g){const i=GEAR.find(q=>q.id==g);if(!has(g)&&S.money>=i.c&&!busy){S.money-=i.c;S.gear.push(g);note(`Comprou: ${i.n}.`);checkAch();save();render();pose('cheer',1800);beep(523,784,1046);toast(`${i.n} chegou no quarto.`)}}
+ else if(h){const n=HOMES[S.home+1];if(n&&S.money>=n.c){S.money-=n.c;S.home++;if(S.home==2)unlock('casa');note(`Mudança: ${n.n}.`);save();render();pose('cheer',2500);beep(523,659,784,1046);toast(`Casa nova: ${n.n}. As caixas chegam, a maioria inteira.`)}}
+ else if(w){if(crew(w))S.team=S.team.filter(i=>i!=w);else S.team.push(w);if(S.team.length==3)unlock('equipe');beep(600,crew(w)?800:400);save();render()}
  else if(k){S.ch[k]=v;save();world&&world.dress(S.ch);render()}};
 $('body').oninput=e=>{if(e.target.id=='price'){S.price=+e.target.value;$('pv').textContent=brl(S.price);save()}};
 
-let C={name:'',age:25,skin:SKIN[1],hair:HAIR[0],eyes:EYES[0],style:'longo',fit:'casual',niche:'cosplay'};
+let mk=null,C={name:'',age:25,skin:SKIN[1],hair:HAIR[0],eyes:EYES[0],style:'longo',fit:'casual',niche:'cosplay'};
 function maker(){
  document.body.className='title making';$('menu').hidden=true;$('maker').hidden=false;
- $('maker').innerHTML=`<form><h2>Crie sua personagem</h2>
+ $('maker').innerHTML=`<form><h2>${mk?'Quem encara o desafio?':'Crie sua personagem'}</h2>
  <div class="two"><label>Nome artístico<input type="text" id="c-name" maxlength="18" autocomplete="off" placeholder="Luna Boleto" value="${esc(C.name)}"></label><label>Idade<input type="number" id="c-age" min="21" max="70" value="${C.age}"></label></div>
  <div><h3>Pele</h3><div class="chips">${swatch('skin',SKIN,C.skin,'Pele')}</div></div>
  <div><h3>Cabelo</h3><div class="chips">${chips('style',STYLES,C.style)}</div><div class="chips" style="margin-top:8px">${swatch('hair',HAIR,C.hair,'Cor de cabelo')}</div></div>
@@ -346,13 +494,16 @@ $('maker').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id=='c-rand'){grab();C={...C,name:pick(['Luna Boleto','Mel Fatura','Jade Wi-Fi','Nina Parcelas','Bia Pixel','Duda Ring Light']),skin:pick(SKIN),hair:pick(HAIR),eyes:pick(EYES),style:pick(Object.keys(STYLES)),fit:pick(Object.keys(FITS)),niche:pick(Object.keys(NICHES))}}
  else if(b.dataset.k){grab();C[b.dataset.k]=b.dataset.v}else return;
  beep(560);const y=$('maker').scrollTop;maker();$('maker').scrollTop=y};
-$('maker').addEventListener('submit',e=>{e.preventDefault();grab();C.name=C.name.trim()||'Luna Boleto';S=newGame({...C});save();beep(523,659,784);play();
- dialog(`<h2>Bem-vinda, ${esc(S.ch.name)}</h2><p>Você tem R$ 420, 69 fãs e um quarto alugado. São 3 ações por dia, durante 30 dias.</p><p>Poste para ganhar dinheiro, divulgue para ganhar fãs e cuide da cabeça: se a saúde mental zerar, a carreira acaba. A meta dos sonhos é 1.000 fãs e R$ 10.000.</p>`,[['Bora']])});
+$('maker').addEventListener('submit',e=>{e.preventDefault();grab();C.name=C.name.trim()||'Luna Boleto';S=newGame({...C},mk);const wm=mk&&MODS[S.mod];mk=null;save();beep(523,659,784);play();
+ dialog(`<h2>Bem-vinda, ${esc(S.ch.name)}</h2><p>${wm?`Desafio "${wm[0]}": ${wm[1]} São 3 ações por dia, durante 14 dias.`:'Você tem R$ 420, 69 fãs e um quarto alugado. São 3 ações por dia, durante 30 dias.'}</p><p>Poste para ganhar dinheiro, divulgue para ganhar fãs e cuide da cabeça: se a saúde mental zerar, a carreira acaba. ${wm?'Seu melhor resultado da semana vai para o ranking.':`A meta dos sonhos é 1.000 fãs e R$ 10.000. Sua rival, ${S.rival.n}, quer a mesma coisa.`}</p>`,[['Bora']])});
 function play(){document.body.className='';$('maker').hidden=true;$('menu').hidden=true;tab='acoes';world&&world.dress(S.ch);render();pose('wave',2000)}
-function title(){document.body.className='title';$('maker').hidden=true;$('menu').hidden=false;$('toast').classList.remove('on');$('tiptext').textContent=pick(TIPS);const s=store.get('save',null)||S;$('m-load').disabled=!s;world&&(world.dress(s?s.ch:C),world.gear(s?s.gear:['ring','neon','gato']));pose('selfie',9e9)}
-$('m-new').onclick=()=>{beep(600);const go=()=>{S=null;world&&world.gear([]);maker()};store.get('save',null)?dialog('<h2>Começar de novo?</h2><p>A carreira salva será apagada quando você criar a nova personagem.</p>',[['Criar nova carreira',go],['Voltar']],true):go()};
-$('m-load').onclick=()=>{S=store.get('save',null)||S;if(S){beep(523,659);play();if(S.day==31&&!S.free&&!S.slot)ending();else if(S.slot>=3)endDay()}};
-$('m-rank').onclick=()=>{beep(600);ranking()};
+function title(){document.body.className='title';$('maker').hidden=true;$('menu').hidden=false;$('toast').classList.remove('on');$('tiptext').textContent=pick(TIPS);const s=up(store.get('save',null)||(S&&!S.week?S:null));S=null;$('m-load').disabled=!s;world&&(world.dress(s?s.ch:C),world.gear(s?s.gear:['ring','neon','gato']),world.home(s?s.home:0));pose('selfie',9e9)}
+$('m-new').onclick=()=>{beep(600);const go=()=>{S=null;mk=null;if(world){world.gear([]);world.home(0)}maker()};store.get('save',null)?dialog('<h2>Começar de novo?</h2><p>A carreira salva será apagada quando você criar a nova personagem.</p>',[['Criar nova carreira',go],['Voltar']],true):go()};
+const resume=k=>{S=up(store.get(k,null));if(S){beep(523,659);play();if(S.day>S.len&&!S.free&&!S.slot)ending();else if(S.slot>=3)endDay()}};
+$('m-load').onclick=()=>resume('save');
+$('m-week').onclick=()=>{beep(600);const w=weekId(),m=MODS[weekMod(w)],s=store.get('sem',null),on=s&&s.week==w;if(s&&!on)store.del('sem');const go=()=>{S=null;mk=w;if(world){world.gear([]);world.home(0)}maker()};
+ dialog(`<h2>${m[0]}</h2><p>${m[1]}</p><p>São 14 dias. Todos começam igual, com as mesmas tendências e a mesma rival. O ranking zera toda segunda-feira, e você pode tentar quantas vezes quiser.</p>`,[...(on?[[`Continuar do dia ${s.day}`,()=>resume('sem')]]:[]),[on?'Recomeçar o desafio':'Aceitar o desafio',go],['Ver ranking da semana',()=>ranking(true)],['Voltar']],true)};
+$('m-rank').onclick=()=>{beep(600);ranking(false)};
 $('m-ach').onclick=()=>{beep(600);dialog(`<h2>Conquistas: ${Object.keys(ach).length} de ${Object.keys(ACH).length}</h2>`+Object.entries(ACH).map(([k,[n,t]])=>`<div class="row" style="${ach[k]?'border-color:var(--gold)':'opacity:.6'}"><div><h3 ${ach[k]?'style="color:var(--gold)"':''}>${n}</h3><p>${t}</p></div><span>${ach[k]?'Feita':'Falta'}</span></div>`).join(''),[['Fechar']],true)};
 const options=()=>dialog('<h2>Opções</h2>',[[`Som: ${opt.som?'ligado':'desligado'}`,()=>{opt.som=!opt.som;setOpt()}],[`Linhas de TV: ${opt.crt?'ligadas':'desligadas'}`,()=>{opt.crt=!opt.crt;setOpt()}],['Fechar']],true);
 const setOpt=()=>{store.set('opt',opt);$('stage').classList.toggle('crt',opt.crt);options()};
@@ -383,19 +534,28 @@ function build(){
  const box=(...a)=>new T.BoxGeometry(...a),cyl=(a,b,h,s=8)=>new T.CylinderGeometry(a,b,h,s),sph=(q,w=10,h=8,...z)=>new T.SphereGeometry(q,w,h,...z);
  const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.magFilter=T.LinearFilter;t.minFilter=T.LinearFilter;t.generateMipmaps=false;return t};
  /* quarto */
+ const H1=new T.Group(),H2=new T.Group(),winG=new T.Group();winG.position.set(-.1,2.15,-2.3);sc.add(H1,H2,winG);
  const ft=tex(64,64,g=>{for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.fillStyle=['#7a4a8e','#70427f','#814f96'][(x*3+y*5)%3];g.fillRect(x*8,y*8,8,8)}});ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(4,4);
- const fl=add(sc,new T.PlaneGeometry(12,9),new T.MeshLambertMaterial({map:ft}));fl.rotation.x=-Math.PI/2;
+ const fm0=new T.MeshLambertMaterial({map:ft}),fl=add(sc,new T.PlaneGeometry(12,9),fm0);fl.rotation.x=-Math.PI/2;
  const wt=tex(64,64,g=>{g.fillStyle='#6a3fb0';g.fillRect(0,0,64,64);g.fillStyle='#7448bb';for(let x=0;x<64;x+=16)g.fillRect(x,0,8,64)});wt.wrapS=wt.wrapT=T.RepeatWrapping;wt.repeat.set(5,1);
- add(sc,new T.PlaneGeometry(12,4.4),new T.MeshLambertMaterial({map:wt}),0,2.2,-2.4);add(sc,box(12,.16,.06),'#f0a6d6',0,.08,-2.36);
+ const wm0=new T.MeshLambertMaterial({map:wt});add(sc,new T.PlaneGeometry(12,4.4),wm0,0,2.2,-2.4);add(sc,box(12,.16,.06),'#f0a6d6',0,.08,-2.36);
  const rug=add(sc,cyl(1.05,1.05,.03,18),'#ff8fcb',.1,.015,.2);add(sc,cyl(.8,.8,.035,18),'#ffd1ea',.1,.02,.2);
  add(sc,box(1.35,.4,2.3),'#4a2a86',-1.75,.2,-.75);add(sc,box(1.4,.24,2.25),'#d83a5e',-1.75,.5,-.72);add(sc,box(1.42,.1,.6),'#ff9db5',-1.75,.6,-.95);add(sc,box(1.45,1.15,.12),'#8a4fc4',-1.75,.6,-1.95);add(sc,box(.95,.16,.42),'#fff0f8',-1.75,.68,-1.62);
  const win=tex(96,64,g=>{g.fillStyle='#1a1550';g.fillRect(0,0,96,64);g.fillStyle='#ffe9a8';g.beginPath();g.arc(74,15,7,0,7);g.fill();[[0,30,16],[16,22,14],[30,34,18],[48,18,14],[62,32,16],[78,26,18]].forEach(([x,y,w],i)=>{g.fillStyle=i%2?'#0e0b34':'#141043';g.fillRect(x,y,w,64);g.fillStyle='#ffc95a';for(let a=y+4;a<62;a+=6)for(let b=x+3;b<x+w-3;b+=5)if((a*7+b*3)%4)g.fillRect(b,a,2,3)})});
- add(sc,box(1.75,1.2,.08),'#f0a6d6',-.1,2.15,-2.36);add(sc,new T.PlaneGeometry(1.6,1.05),new T.MeshBasicMaterial({map:win}),-.1,2.15,-2.3);add(sc,box(.05,1.05,.05),'#f0a6d6',-.1,2.15,-2.28);
+ add(winG,box(1.75,1.2,.08),'#f0a6d6',0,0,-.06);add(winG,new T.PlaneGeometry(1.6,1.05),new T.MeshBasicMaterial({map:win}));add(winG,box(.05,1.05,.05),'#f0a6d6',0,0,.02);
  add(sc,box(1.5,.07,.65),'#b5673a',1.95,.78,-1.8);for(const x of[1.28,2.62])add(sc,box(.08,.78,.55),'#8f4c28',x,.39,-1.8);
  const scr=tex(64,40,g=>{g.fillStyle='#101a4a';g.fillRect(0,0,64,40);g.fillStyle='#ff7ac6';g.fillRect(4,4,24,20);g.fillStyle='#58b6ff';for(let i=0;i<5;i++)g.fillRect(33,5+i*6,26-i*3,3);g.fillStyle='#6be35a';g.fillRect(4,29,40,5)});
  add(sc,box(.86,.55,.07),'#241a4a',1.95,1.17,-1.95);add(sc,new T.PlaneGeometry(.78,.47),new T.MeshBasicMaterial({map:scr}),1.95,1.17,-1.9);add(sc,box(.1,.14,.1),'#241a4a',1.95,.87,-1.95);add(sc,box(.5,.03,.16),'#f3e6ff',1.95,.83,-1.62);
  add(sc,box(.5,.5,.42),'#8f4c28',-.72,.25,-2);add(sc,cyl(.05,.09,.3),'#c97a3a',-.72,.65,-2);add(sc,cyl(.12,.22,.26),new T.MeshBasicMaterial({color:'#ffc27a'}),-.72,.92,-2);
  const pst=tex(32,48,g=>{g.fillStyle='#ffd04a';g.fillRect(0,0,32,48);g.fillStyle='#d8347f';g.beginPath();g.arc(16,18,10,0,7);g.fill();g.fillStyle='#2b1b63';g.fillRect(4,34,24,4);g.fillRect(8,41,16,3)});add(sc,new T.PlaneGeometry(.6,.85),new T.MeshLambertMaterial({map:pst}),1.35,2.2,-2.35);
+ /* apartamento: planta, estante e luminárias; estúdio: refletores, fita de LED e disco de ouro */
+ {add(H1,cyl(.16,.12,.3),'#ff8fcb',.75,.15,-1.95);for(let i=0;i<7;i++){const a=i*.9,l=add(H1,new T.ConeGeometry(.07,.75,4),i%2?'#3fae5a':'#2f8f4a',.75+Math.cos(a)*.13,.62,-1.95+Math.sin(a)*.1);l.rotation.set(Math.sin(a)*.4,0,-Math.cos(a)*.4)}
+ add(H1,box(1.1,.05,.24),'#b5673a',2.45,2.0,-2.26);['#58b6ff','#ffd04a','#ff5a5a','#6be35a','#fff4fb','#ff7ac6'].forEach((c,i)=>add(H1,box(.08,.26+(i%3)*.05,.17),c,2.02+i*.11,2.16+(i%3)*.025,-2.26));
+ for(const x of[-.75,.55]){add(H1,cyl(.008,.008,.9,4),'#241a4a',x,3.35,-1.4);add(H1,sph(.13,8,6),new T.MeshBasicMaterial({color:'#ffe2a0'}),x,2.88,-1.4)}}
+ {for(const x of[-2.75,2.95]){add(H2,cyl(.025,.025,1.9,6),'#241a4a',x,.95,-.6);const b=add(H2,box(.62,.62,.16),'#241a4a',x,2,-.6),f=add(H2,new T.PlaneGeometry(.54,.54),new T.MeshBasicMaterial({color:'#fffbe8'}),x-Math.sign(x)*.05,2,-.5);b.rotation.y=f.rotation.y=-Math.sign(x)*.6}
+ add(H2,box(12,.05,.03),new T.MeshBasicMaterial({color:'#7af0ff'}),0,.2,-2.33);add(H2,box(12,.05,.03),new T.MeshBasicMaterial({color:'#ff7ac6'}),0,3.05,-2.35);
+ const d=add(H2,cyl(.24,.24,.03,16),'#ffd04a',1.35,1.45,-2.34);d.rotation.x=1.57;add(H2,box(.58,.58,.02),'#241a4a',1.35,1.45,-2.37)}
+ const home=n=>{H1.visible=n>0;H2.visible=n>1;winG.scale.setScalar(n?1.22:1);wm0.color.set(['#ffffff','#8fd8ff','#ff9fc4'][n]);fm0.color.set(['#ffffff','#e8c9a0','#b9b0e8'][n])};home(0);
  /* equipamentos */
  const G={};const mk=(id,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);g.visible=false;sc.add(g);return G[id]=g};
  {const g=mk('ring',1.15,0,.1);add(g,cyl(.02,.02,1.5,6),'#241a4a',0,.75);add(g,cyl(.02,.24,.12,6),'#241a4a',0,.06);const t=add(g,new T.TorusGeometry(.24,.045,6,16),new T.MeshBasicMaterial({color:'#fffbe8'}),0,1.7);t.rotation.y=-.6}
@@ -484,7 +644,12 @@ function build(){
   else{const sm=innerWidth<800;v.set(.1,1.4,sm?4.3:wide?3.9:4.5);cl.lerp({x:-.05,y:sm?1.3:1.02,z:0},q);if(p.at){v.set(.5,1.75,3.6);cl.lerp({x:-1.25,y:sm?1:.8,z:-.4},q)}G.cam.position.y=p.at?-9:0;G.ring.position.y=p.at?-9:0}
   cp.lerp(v,q*(first?1:.5));cam.position.copy(cp);cam.lookAt(cl);first=false;rd.render(sc,cam)}
  requestAnimationFrame(frame);
- return{dress,gear:l=>{for(const k in G)G[k].visible=l.includes(k)}};
+ const snap=(w,h)=>{const p=POSES.cheer,k=S&&S.mental<30?1:0;cur='cheer';until=performance.now()+6000;
+  for(let i=0;i<2;i++){P.A[i].rotation.set(p.a[i][0],0,p.a[i][1]);P.E[i].rotation.set(p.b[i][0],0,p.b[i][1]);P.L[i].rotation.set(0,0,0);P.K[i].rotation.set(0,0,0)}
+  P.head.rotation.set(-.05,0,0);P.root.position.set(0,0,.3);P.root.rotation.set(0,.12,0);P.E[1].children[3].visible=P.E[1].children[4].visible=false;P.fm.map=P.faces[k];P.mood=k;G.cam.position.y=G.ring.position.y=0;
+  rd.setSize(w/3,h/3,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(.1,1.35,4.0);cam.lookAt(0,1.15,0);rd.render(sc,cam);
+  const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);size();return c};
+ return{dress,home,snap,gear:l=>{for(const k in G)G[k].visible=l.includes(k)}};
 }
 try{world=build()}catch(e){console.warn('Sem 3D neste navegador',e)}
 
